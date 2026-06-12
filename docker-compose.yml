@@ -1,0 +1,24 @@
+services:
+  cf-dns-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cf-dns-bot
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_ADMIN_ID: ${TELEGRAM_ADMIN_ID}
+      CF_ACCOUNTS: ${CF_ACCOUNTS:-main}
+      CF_MAIN_NAME: ${CF_MAIN_NAME:-Main Account}
+      CF_MAIN_TOKEN: ${CF_MAIN_TOKEN}
+      CF_MAIN_ACCOUNT_ID: ${CF_MAIN_ACCOUNT_ID}
+      CF_SECOND_NAME: ${CF_SECOND_NAME:-Second Account}
+      CF_SECOND_TOKEN: ${CF_SECOND_TOKEN:-}
+      CF_SECOND_ACCOUNT_ID: ${CF_SECOND_ACCOUNT_ID:-}
+      DEFAULT_MX_TARGET: ${DEFAULT_MX_TARGET:-mail.avorix.id}
+      DEFAULT_MX_PRIORITY: ${DEFAULT_MX_PRIORITY:-10}
+    volumes:
+      - cf_dns_bot_data:/app/data
+
+volumes:
+  cf_dns_bot_data:
